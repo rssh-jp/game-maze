@@ -1,0 +1,5 @@
+# 生成ファイル
+*.png
+
+# Go ビルド成果物
+server/server
