@@ -40,7 +40,7 @@ func (m *Maze) Print() {
 			var str string
 			switch itemw {
 			case BlockWall:
-				str = "■"
+				str = "██"
 			case BlockRoad:
 				str = "  "
 			}

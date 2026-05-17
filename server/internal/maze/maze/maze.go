@@ -3,6 +3,7 @@ package maze
 import (
 	"fmt"
 	"math/rand"
+	"strings"
 )
 
 func CreateMaze(w, h int) [][]byte {
@@ -17,8 +18,6 @@ func CreateMaze(w, h int) [][]byte {
 
 	p := getStarPos(w, h)
 	set1(m, p)
-
-	Print(m)
 
 	count := 1000
 	for loop := true; loop; {
@@ -66,7 +65,6 @@ func CreateMaze(w, h int) [][]byte {
 		}
 
 		set1(m, p)
-		Print(m)
 
 	}
 
@@ -81,13 +79,14 @@ func CreateMaze(w, h int) [][]byte {
 }
 
 func Print(m [][]byte) {
-	fmt.Println("---------------------------------------------------------------------------------")
+	sep := strings.Repeat("██", len(m[0]))
+	fmt.Println(sep)
 	for _, itemh := range m {
 		for _, itemw := range itemh {
 			var str string
 			switch itemw {
 			case 0:
-				str = "■"
+				str = "██"
 			case 1:
 				str = "  "
 			case 2:
@@ -99,7 +98,7 @@ func Print(m [][]byte) {
 		}
 		fmt.Println()
 	}
-	fmt.Println("---------------------------------------------------------------------------------")
+	fmt.Println(sep)
 }
 
 type Pos struct {
